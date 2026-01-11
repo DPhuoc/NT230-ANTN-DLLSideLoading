@@ -1,0 +1,39 @@
+{
+  // Alerting
+  "minScore": 60,
+
+  // Sysmon input
+  "sysmonLogName": "Microsoft-Windows-Sysmon/Operational",
+  "readExistingEvents": false,
+
+  // Correlation (Sysmon Event ID 11)
+  "monitorFileCreateEvents": true,
+  "recentWriteWindowMinutes": 30,
+  "processCacheTtlMinutes": 240,
+  "fileCreateCacheTtlMinutes": 240,
+
+  // Signature checks (embedded Authenticode presence + offline certificate chain build)
+  "verifySignatures": true,
+
+  // Scope
+  "moduleExtensionsToAnalyze": [ ".dll", ".ocx" ],
+
+  // High-risk DLL name controls
+  "strictHighRiskSystemDllLocations": true,
+  "allowedHighRiskSystemDllDirectories": [
+    "%WINDIR%\\System32",
+    "%WINDIR%\\SysWOW64",
+    "%WINDIR%\\WinSxS"
+  ],
+
+  // Noise suppression (optional)
+  "suppressedProcessImagePrefixes": [
+    // "C:\\Program Files\\SomeVendor\\NoisyApp\\"
+  ],
+  "suppressedDllPathPrefixes": [
+    // "%WINDIR%\\System32\\"
+  ],
+  "suppressedPublisherSubstrings": [
+    // "Microsoft Windows"
+  ]
+}

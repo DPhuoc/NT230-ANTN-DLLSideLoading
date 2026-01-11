@@ -1,0 +1,10 @@
+<Sysmon schemaversion="4.90">
+  <EventFiltering>
+    <ProcessCreate onmatch="exclude" />
+    <ImageLoad onmatch="exclude" />
+    <FileCreate onmatch="include">
+      <TargetFilename condition="end with">.dll</TargetFilename>
+      <TargetFilename condition="end with">.ocx</TargetFilename>
+    </FileCreate>
+  </EventFiltering>
+</Sysmon>
